@@ -166,82 +166,6 @@ h1 em {
 .row:hover .go { background: var(--gold); border-color: var(--gold); color: var(--bg); }
 a:focus-visible { outline: 1px solid var(--gold-hi); outline-offset: 6px; border-radius: 4px; }
 
-/* member card */
-.pass {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  aspect-ratio: 1.586 / 1;
-  max-width: 100%;
-  padding: clamp(18px, 5.4vw, 26px);
-  border-radius: 18px;
-  border: 1px solid transparent;
-  background:
-    linear-gradient(140deg, var(--card-a), var(--card-b) 70%) padding-box,
-    linear-gradient(140deg, #f0dca6, #6f5621 35%, #2a2313 60%, #c9a65a) border-box;
-  box-shadow: 0 30px 60px -28px rgba(201, 166, 90, 0.38), 0 2px 0 rgba(255, 255, 255, 0.03) inset;
-  overflow: hidden;
-  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.5s ease;
-}
-.pass::before {
-  content: "";
-  position: absolute; inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(240, 220, 166, 0.14) 50%, transparent 65%);
-  transform: translateX(-70%);
-  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-  pointer-events: none;
-}
-.pass:hover { transform: translateY(-3px); box-shadow: 0 38px 70px -26px rgba(201, 166, 90, 0.5), 0 2px 0 rgba(255, 255, 255, 0.03) inset; }
-.pass:hover::before { transform: translateX(70%); }
-.pass-top, .pass-bot { position: relative; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
-.pass-top { align-items: center; }
-.pass-top span {
-  font-family: var(--latin); font-weight: 700; font-size: 14px; letter-spacing: 0.3em;
-}
-.pass-top i {
-  font-style: normal;
-  font-family: var(--latin); font-weight: 600; font-size: 11px; letter-spacing: 0.26em;
-  color: var(--muted);
-}
-.pass-mid { position: relative; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
-.pass-mid strong {
-  font-family: var(--serif);
-  font-weight: 900;
-  font-size: clamp(30px, 9.4vw, 42px);
-  line-height: 1.1;
-  background: var(--foil);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.pass-mid span { font-size: 13px; color: var(--muted); }
-.code { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.code small { font-family: var(--latin); font-weight: 600; font-size: 10px; letter-spacing: 0.28em; color: var(--muted); }
-.code b {
-  font-family: var(--latin); font-weight: 600;
-  font-size: clamp(14px, 4.2vw, 17px);
-  letter-spacing: 0.2em;
-  white-space: nowrap;
-}
-.cta {
-  flex: none;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--bg);
-  background: var(--foil);
-  padding: 8px 16px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-
-/* what you get */
-.creed { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 22px; }
-.creed li { display: grid; grid-template-columns: 1fr; gap: 4px; padding-left: 18px; border-left: 1px solid var(--gold-lo); }
-.creed b { font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.5; }
-.creed span { color: var(--muted); font-size: 14px; }
-
 footer {
   border-top: 1px solid var(--hair);
   padding-top: 22px;
@@ -261,7 +185,7 @@ footer .sig { font-family: var(--latin); font-weight: 600; letter-spacing: 0.26e
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .rise { animation: none; }
-  .row::after, .pass, .pass::before, .go { transition: none; }
+  .row::after, .go { transition: none; }
 }
 
 /* v3: Chinese section labels, compact rows for videos and playlists */
@@ -318,7 +242,6 @@ footer .sig { font-family: var(--latin); font-weight: 600; letter-spacing: 0.26e
   .hero p { font-size: 16px; }
   .brand img { width: 48px; height: 48px; }
   .brand span { font-size: 15px; }
-  .pass { max-width: 470px; }
   .videos .index, .courses .index { display: grid; border-top: 0; }
   .videos .index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
   .courses .index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 28px; }
@@ -330,16 +253,8 @@ footer .sig { font-family: var(--latin); font-weight: 600; letter-spacing: 0.26e
   .row.media:hover strong { color: var(--gold-hi); }
 }
 
-/* v6: conversion page. Two steps under the card, four picks, six playlists, schedule. */
+/* v6: conversion page. Four picks, six playlists, schedule. */
 .row.media .row-txt span { font-size: 12.5px; }
-.steps { margin: 6px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--hair); }
-.steps li { display: grid; grid-template-columns: 34px 1fr; align-items: baseline; gap: 10px; padding-block: 15px; border-bottom: 1px solid var(--hair); }
-.steps li > b { font-family: var(--latin); font-weight: 600; font-size: 17px; letter-spacing: 0.08em; color: var(--gold); font-variant-numeric: lining-nums; }
-.steps li > a { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.steps strong { font-family: var(--serif); font-weight: 700; font-size: 17px; line-height: 1.5; }
-.steps li > a:hover strong { color: var(--gold-hi); }
-.steps strong { transition: color 0.3s ease; }
-.steps small { font-size: 13px; color: var(--muted); line-height: 1.6; }
 .more, .note a { color: var(--gold); border-bottom: 1px solid var(--gold-lo); padding-bottom: 1px; transition: color 0.3s ease, border-color 0.3s ease; }
 .more { align-self: flex-start; font-size: 13px; }
 .more:hover, .note a:hover { color: var(--gold-hi); border-color: var(--gold-hi); }
@@ -351,12 +266,26 @@ footer .sig { font-family: var(--latin); font-weight: 600; letter-spacing: 0.26e
 .note { margin: 0; font-size: 12.5px; color: var(--muted); }
 .rise:nth-child(7) { animation-delay: 0.48s; }
 /* phones: the three steps come right after the statement */
-.mast { order: 1; } .hero { order: 2; } .join { order: 3; } .links { order: 4; }
+.mast { order: 1; } .hero { order: 2; } .links { order: 4; }
 .videos, .courses, .sched, .tools { order: 5; } .lead, .rest { order: 5; } footer { order: 6; }
 @media (min-width: 980px) {
   .videos .index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 28px; }
-  .steps, .times { max-width: 470px; }
-}
+  }
+
+/* v7: entrances. One gold door for the group, quiet ones under it. */
+.doors { display: flex; flex-direction: column; gap: 10px; }
+.door { display: grid; grid-template-columns: 24px 1fr 16px; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--hair); border-radius: 14px; background: rgba(236, 229, 213, 0.03); transition: border-color 0.3s ease, background 0.3s ease; }
+.door svg { width: 24px; height: 24px; display: block; color: var(--gold); }
+.door svg.arr { width: 16px; height: 16px; }
+.door > span { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.door strong { font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 1.45; }
+.door small { font-size: 13px; line-height: 1.55; color: var(--muted); }
+a.door:hover { border-color: var(--gold); background: rgba(201, 166, 90, 0.08); }
+.door.main { background: linear-gradient(100deg, #c9a65a, #f0dca6 45%, #d3b169); border-color: transparent; color: #14110a; padding-block: 19px; box-shadow: 0 24px 48px -26px rgba(201, 166, 90, 0.55); }
+.door.main:hover { background: linear-gradient(100deg, #d6b56b, #f7e8bd 45%, #dfc07b); }
+.door.main svg { color: #14110a; }
+.door.main strong { font-size: 20px; }
+.door.main small { color: #453a1e; }
 </style>
 
 </head>
@@ -376,15 +305,17 @@ footer .sig { font-family: var(--latin); font-weight: 600; letter-spacing: 0.26e
     <p>我是 Josh，在東京做交易。這裡有三種影片：指標與方法教學、交易員拆解、AI 產業鏈拆解。</p>
   </section>
 
-  <section class="group rise links" aria-label="頻道與社群">
-    <nav class="index">
-      <a class="row" href="https://www.youtube.com/@MoneyInTokyo-Josh" target="_blank" rel="noopener">
-        <span class="row-txt"><strong>YouTube 頻道</strong><span>長片隔天中午更新，每晚 22:00 直播</span></span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+  <section class="group rise links" aria-label="社群與聯絡">
+    <nav class="doors">
+      <a class="door main" href="https://t.me/MoneyInTokyo" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5M21 4l-3.5 16L9 13.5M21 4 9 13.5V20l3.2-4"/></svg>
+        <span><strong>進 Telegram 群</strong><small>影片用到的指標和筆記，免費領</small></span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
-      <a class="row" href="https://t.me/MoneyInTokyo" target="_blank" rel="noopener">
-        <span class="row-txt"><strong>Telegram 社群</strong><span>學習資料，進群免費領</span></span>
-        <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      <a class="door" href="https://www.youtube.com/@MoneyInTokyo-Josh" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="3.5"/><path d="m10.5 9.5 4 2.5-4 2.5z"/></svg>
+        <span><strong>YouTube 頻道</strong><small>每晚 22:00 直播，長片隔天中午更新</small></span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
     </nav>
   </section>
@@ -449,7 +380,7 @@ footer .sig { font-family: var(--latin); font-weight: 600; letter-spacing: 0.26e
     <p class="eyebrow">更新時間</p>
     <dl class="times">
       <div><dt>長片</dt><dd>隔天一支<b>12:00</b></dd></div>
-      <div><dt>短片</dt><dd>每天兩支<b>18:00・21:00</b></dd></div>
+      <div><dt>短片</dt><dd>每天更新</dd></div>
       <div><dt>直播</dt><dd>每晚<b>22:00</b></dd></div>
     </dl>
     <p class="note">以上是日本時間，台灣時間減 1 小時。<a href="https://www.youtube.com/playlist?list=PLeCE9yEvnhsE" target="_blank" rel="noopener">看直播回放</a></p>
