@@ -275,8 +275,67 @@ a.door:hover { border-color: var(--gold); background: rgba(201, 166, 90, 0.08); 
 .door.main svg { color: #14110a; }
 .door.main strong { font-size: 20px; }
 .door.main small { color: #453a1e; }
+
+/* v10: a night photograph of Tokyo behind the statement, no character art. Mia is only the small face on her button. */
+body { position: relative; }
+.sky { position: absolute; inset: 0 0 auto; height: 440px; overflow: hidden; pointer-events: none; }
+.sky img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 76% 40%; opacity: 0.85; }
+.sky::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(9, 8, 7, 0.55), rgba(9, 8, 7, 0) 24%, rgba(9, 8, 7, 0) 50%, rgba(9, 8, 7, 0.8) 80%, var(--bg) 98%); }
+h1 { font-weight: 900; font-size: clamp(40px, 12.4vw, 58px); line-height: 1.2; }
+.hero { order: 3; margin-top: 200px; } .hero p { color: #b9b09c; }
+.door { background: rgba(14, 12, 10, 0.72); }
+.door .t { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.face, .face img { display: block; width: 44px; height: 44px; border-radius: 50%; }
+.links .note { margin-top: -4px; }
+@media (min-width: 980px) {
+  .page { grid-template-columns: minmax(0, 1fr); row-gap: 84px; }
+  .sky { height: 860px; }
+  .sky img { object-position: 50% 45%; opacity: 0.95; }
+  .sky::after { background: linear-gradient(90deg, rgba(9, 8, 7, 0.88), rgba(9, 8, 7, 0.45) 45%, rgba(9, 8, 7, 0) 70%), linear-gradient(rgba(9, 8, 7, 0.4), rgba(9, 8, 7, 0) 25%, rgba(9, 8, 7, 0) 60%, var(--bg) 98%); }
+  .lead { position: static; display: flex; flex-direction: column; gap: 34px; max-width: 460px; padding-block: 56px 20px; }
+  .hero { margin-top: 0; }
+  h1 { font-size: 72px; line-height: 1.18; white-space: nowrap; }
+  .rest { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 84px 56px; }
+  .videos, .courses { grid-column: 1 / -1; }
+  .videos .index { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  .courses .index { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 32px; }
+}
+
+/* v9: the community comes first. Perks, three steps to VIP, then the videos as proof. */
+h2 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 24px; line-height: 1.4; }
+h3 { margin: 0; font-family: var(--serif); font-weight: 700; font-size: 18px; line-height: 1.45; }
+.community, .vip { order: 5; }
+.door.main.helper { grid-template-columns: 44px 1fr 16px; padding-block: 15px; }
+.door.main .face img { box-shadow: 0 0 0 2px rgba(20, 17, 10, 0.55); }
+.perks { list-style: none; margin: 0; padding: 0; }
+.perks { border-top: 1px solid var(--hair); }
+.perks li { display: grid; grid-template-columns: 28px 1fr; gap: 16px; align-items: center; padding-block: 16px; border-bottom: 1px solid var(--hair); }
+.perks svg { width: 28px; height: 28px; color: var(--gold); display: block; }
+.perks p { margin: 2px 0 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.proof { order: 5; }
+.proof ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.proof li { display: flex; flex-direction: column; gap: 2px; padding-left: 18px; border-left: 2px solid var(--gold); }
+.proof b { font-family: var(--serif); font-weight: 900; font-size: 28px; line-height: 1.3; color: var(--gold-hi); }
+.proof span { color: var(--muted); font-size: 14px; }
+.vip-p { margin: -6px 0 0; color: var(--muted); }
+.links2 { margin: 0; display: flex; gap: 22px; }
+@media (min-width: 980px) {
+  h2 { font-size: 30px; }
+  .group { gap: 24px; }
+  .links.group { gap: 16px; }
+  .proof { grid-column: 1 / -1; }
+  .proof ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  .proof b { font-size: 36px; }
+  .community, .vip, .tools { grid-column: 1 / -1; }
+  .perks { border-top: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+  .perks li { grid-column: span 2; grid-template-columns: 1fr; align-content: start; gap: 18px; padding: 26px; border: 1px solid var(--hair); border-radius: 14px; background: rgba(236, 229, 213, 0.03); }
+  .perks li:nth-child(-n+2) { grid-column: span 3; border-color: rgba(201, 166, 90, 0.4); }
+  .perks li:nth-child(-n+2) h3 { font-size: 22px; }
+  .vip .door { width: 420px; }
+}
 </style>
 
+<div class="sky" aria-hidden="true"><img src="{{SKY}}" alt=""></div>
 <main class="page">
   <header class="mast rise">
     <div class="brand">
@@ -288,15 +347,20 @@ a.door:hover { border-color: var(--gold); background: rgba(201, 166, 90, 0.08); 
 
   <div class="lead">
   <section class="hero rise">
-    <h1>用數據學交易，<br>用<em>產業鏈</em>看懂<br>AI 美股。</h1>
-    <p>我是 Josh，在東京做交易。這裡有三種影片：指標與方法教學、交易員拆解、AI 產業鏈拆解。</p>
+    <h1>24 小時行情，<br><em>帶你一起飛</em></h1>
+    <p>加入我們社區。幣圈 24 小時不休市，我們打高頻，機會來了就出手，點位直接發群裡。</p>
   </section>
 
   <section class="group rise links" aria-label="社群與聯絡">
     <nav class="doors">
-      <a class="door main" href="https://t.me/MoneyInTokyo" target="_blank" rel="noopener">
+      <a class="door main helper mia" href="https://t.me/MoneyInTokyo_Mia" target="_blank" rel="noopener">
+        <span class="face"><img src="{{FACE}}" alt="" width="44" height="44"></span>
+        <span class="t"><strong>加小助理 Mia</strong><small>進群、開通 VIP，都找她</small></span>
+        <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+      <a class="door" href="https://t.me/MoneyInTokyo" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.5M21 4l-3.5 16L9 13.5M21 4 9 13.5V20l3.2-4"/></svg>
-        <span><strong>進 Telegram 群</strong><small>影片用到的指標和筆記，免費領</small></span>
+        <span><strong>Telegram 群</strong><small>影片用到的指標和筆記，免費領</small></span>
         <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
       <a class="door" href="https://www.youtube.com/@MoneyInTokyo-Josh" target="_blank" rel="noopener">
@@ -305,76 +369,86 @@ a.door:hover { border-color: var(--gold); background: rgba(201, 166, 90, 0.08); 
         <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
       </a>
     </nav>
+    <p class="note">認準 @MoneyInTokyo_Mia，她不會主動私訊你。</p>
   </section>
 
   </div>
 
   <div class="rest">
-  <section class="group rise videos" aria-label="第一次來，先看這幾支">
-    <p class="eyebrow">第一次來，先看這幾支</p>
+  <section class="rise proof" aria-label="我們的做法">
+    <ul>
+      <li><b>高頻出手</b><span>白天晚上都有行情，看到機會就上</span></li>
+      <li><b>點位直達</b><span>哪裡進、哪裡出，第一時間發到群裡</span></li>
+      <li><b>每晚直播</b><span>22:00 公開看盤，帶你一起盯</span></li>
+    </ul>
+  </section>
+
+  <section class="group rise community" aria-label="社區裡有什麼">
+    <h2>社區裡有什麼</h2>
+    <ul class="perks">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v3M7 15v5M17 4v5M17 17v3"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="9" width="5" height="8" rx="1"/></svg><div><h3>進出場點位分享</h3><p>我們怎麼做單，你在群裡同步看到</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5.5-6 4 3.5L21 6"/><path d="M15.5 6H21v5.5"/></svg><div><h3>時事行情分析</h3><p>大消息出來，講清楚它怎麼影響盤面</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H11l-4.5 4V16H4z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg><div><h3>1 對 1 解答</h3><p>行情看不懂、單子卡住了，直接問</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 4 4.8v13.4c3-.3 6 .2 8 1.8 2-1.6 5-2.1 8-1.8V4.8c-3-.3-6 .2-8 1.7zM12 6.5V20"/></svg><div><h3>內部教學手冊</h3><p>整理好的教材，照著一章一章學</p></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><div><h3>直播提醒</h3><p>每晚 22:00 直播，開播在群裡通知</p></div></li>
+    </ul>
+  </section>
+
+  <section class="group rise vip" aria-label="開通 VIP">
+    <h2>開通 VIP</h2>
+    <p class="vip-p">想開通 VIP，直接私訊小助理 Mia。</p>
+    <a class="door main helper mia" href="https://t.me/MoneyInTokyo_Mia" target="_blank" rel="noopener">
+      <span class="face"><img src="{{FACE}}" alt="" width="44" height="44"></span>
+      <span class="t"><strong>私訊 Mia</strong><small>@MoneyInTokyo_Mia</small></span>
+      <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+    <p class="note">Mia 不代收款，也不會要你的密碼和驗證碼。遇到這樣的人，就是假的。</p>
+  </section>
+
+  <section class="group rise videos" aria-label="先看看我們怎麼講">
+    <h2>先看看我們怎麼講</h2>
     <nav class="index">
-      <a class="row media" href="https://www.youtube.com/watch?v=Ckpb267iVZ4" target="_blank" rel="noopener">
-        <span class="thumb"><img src="{{T:Ckpb267iVZ4}}" alt="" width="320" height="180" loading="lazy"><i>6:47</i></span>
-        <span class="row-txt"><strong>TradingView 最火的 AI 指標，勝率 76%？設定加實測</strong></span>
-      </a>
       <a class="row media" href="https://www.youtube.com/watch?v=Denvtsozcyc" target="_blank" rel="noopener">
         <span class="thumb"><img src="{{T:Denvtsozcyc}}" alt="" width="320" height="180" loading="lazy"><i>11:43</i></span>
         <span class="row-txt"><strong>斐波那契 0.618 就接多？完整攻略，從零開始教</strong></span>
       </a>
-      <a class="row media" href="https://www.youtube.com/watch?v=TBX125Jzo3M" target="_blank" rel="noopener">
-        <span class="thumb"><img src="{{T:TBX125Jzo3M}}" alt="" width="320" height="180" loading="lazy"><i>10:31</i></span>
-        <span class="row-txt"><strong>你手上的 AI 股票排在第幾層？8 種公司怎麼分錢</strong></span>
+      <a class="row media" href="https://www.youtube.com/watch?v=ngvQHGsHfQw" target="_blank" rel="noopener">
+        <span class="thumb"><img src="{{T:ngvQHGsHfQw}}" alt="" width="320" height="180" loading="lazy"><i>12:51</i></span>
+        <span class="row-txt"><strong>比特幣 4 萬能抄底嗎？回測 3 次大底的抄底方法</strong></span>
       </a>
-      <a class="row media" href="https://www.youtube.com/watch?v=1UFTs20trzE" target="_blank" rel="noopener">
-        <span class="thumb"><img src="{{T:1UFTs20trzE}}" alt="" width="320" height="180" loading="lazy"><i>8:51</i></span>
-        <span class="row-txt"><strong>輸掉 731 筆交易卻拿下世界冠軍：Martin Luk 的回調策略</strong></span>
+      <a class="row media" href="https://www.youtube.com/watch?v=1zGh5EAJes8" target="_blank" rel="noopener">
+        <span class="thumb"><img src="{{T:1zGh5EAJes8}}" alt="" width="320" height="180" loading="lazy"><i>6:59</i></span>
+        <span class="row-txt"><strong>美國投資冠軍最愛的買點，搬到比特幣：十年 12 次</strong></span>
+      </a>
+      <a class="row media" href="https://www.youtube.com/watch?v=jUu8RoKnF8c" target="_blank" rel="noopener">
+        <span class="thumb"><img src="{{T:jUu8RoKnF8c}}" alt="" width="320" height="180" loading="lazy"><i>7:42</i></span>
+        <span class="row-txt"><strong>為什麼你的停損總被掃？7 分鐘看懂清算熱圖</strong></span>
       </a>
     </nav>
-    <a class="more" href="https://www.youtube.com/playlist?list=PLRhyMmtHD9xs" target="_blank" rel="noopener">看完整精選清單</a>
+    <a class="more" href="https://www.youtube.com/@MoneyInTokyo-Josh/videos" target="_blank" rel="noopener">看全部長片</a>
   </section>
 
   <section class="group rise courses" aria-label="播放清單">
-    <p class="eyebrow">照主線看</p>
+    <h2>照清單學</h2>
     <nav class="index">
       <a class="row media" href="https://www.youtube.com/playlist?list=PLXRTsUuycOG8" target="_blank" rel="noopener">
         <span class="thumb pl"><img src="{{T:PLXRTsUuycOG8}}" alt="" width="320" height="180" loading="lazy"><i>播放清單</i></span>
         <span class="row-txt"><strong>指標實戰室</strong><span>一支片一個指標，真圖加回測</span></span>
       </a>
       <a class="row media" href="https://www.youtube.com/playlist?list=PLJZkVu56A35g" target="_blank" rel="noopener">
-        <span class="thumb pl"><img src="{{T:PLJZkVu56A35g}}" alt="" width="320" height="180" loading="lazy"><i>播放清單</i></span>
+        <span class="thumb pl"><img src="{{T:R0oKEZW9P4M}}" alt="" width="320" height="180" loading="lazy"><i>播放清單</i></span>
         <span class="row-txt"><strong>交易員拆解</strong><span>把高手的方法拆到進場和停損</span></span>
-      </a>
-      <a class="row media" href="https://www.youtube.com/playlist?list=PLEUsWNH3K6tI" target="_blank" rel="noopener">
-        <span class="thumb pl"><img src="{{T:PLEUsWNH3K6tI}}" alt="" width="320" height="180" loading="lazy"><i>播放清單</i></span>
-        <span class="row-txt"><strong>AI 產業鏈深度解析</strong><span>每家公司在哪一層，錢怎麼流</span></span>
       </a>
       <a class="row media" href="https://www.youtube.com/playlist?list=PLeHe6HLDA44I" target="_blank" rel="noopener">
         <span class="thumb pl"><img src="{{T:PLeHe6HLDA44I}}" alt="" width="320" height="180" loading="lazy"><i>播放清單</i></span>
         <span class="row-txt"><strong>新手入門</strong><span>K 線、畫線、資金管理</span></span>
       </a>
-      <a class="row media" href="https://www.youtube.com/playlist?list=PLEUD4tHLbhK4" target="_blank" rel="noopener">
-        <span class="thumb pl"><img src="{{T:PLEUD4tHLbhK4}}" alt="" width="320" height="180" loading="lazy"><i>播放清單</i></span>
-        <span class="row-txt"><strong>聰明錢 SMC</strong><span>一課一個概念</span></span>
-      </a>
-      <a class="row media" href="https://www.youtube.com/playlist?list=PLB1ciUlr8gTo" target="_blank" rel="noopener">
-        <span class="thumb pl"><img src="{{T:PLB1ciUlr8gTo}}" alt="" width="320" height="180" loading="lazy"><i>播放清單</i></span>
-        <span class="row-txt"><strong>價格行為學</strong><span>裸 K 交易完整課程</span></span>
-      </a>
     </nav>
-  </section>
-
-  <section class="group rise sched" aria-label="更新時間">
-    <p class="eyebrow">更新時間</p>
-    <dl class="times">
-      <div><dt>長片</dt><dd>隔天一支<b>12:00</b></dd></div>
-      <div><dt>短片</dt><dd>每天更新</dd></div>
-      <div><dt>直播</dt><dd>每晚<b>22:00</b></dd></div>
-    </dl>
-    <p class="note">以上是日本時間，台灣時間減 1 小時。<a href="https://www.youtube.com/playlist?list=PLeCE9yEvnhsE" target="_blank" rel="noopener">看直播回放</a></p>
+    <p class="links2"><a class="more" href="https://www.youtube.com/@MoneyInTokyo-Josh/playlists" target="_blank" rel="noopener">看全部清單</a><a class="more" href="https://www.youtube.com/playlist?list=PLeCE9yEvnhsE" target="_blank" rel="noopener">看直播回放</a></p>
   </section>
 
   <section class="group rise tools" aria-label="看盤軟體">
-    <p class="eyebrow">看盤軟體</p>
+    <h2>看盤軟體</h2>
     <nav class="index">
       <a class="row" href="https://tw.tradingview.com/?aff_id=1172478" target="_blank" rel="noopener sponsored">
         <span class="row-txt"><strong>TradingView</strong><span>影片裡用的看盤軟體</span></span>
@@ -386,7 +460,8 @@ a.door:hover { border-color: var(--gold); background: rgba(201, 166, 90, 0.08); 
   </div>
 
   <footer>
-    <p>TradingView 為合作連結。交易有風險，本頁內容不構成投資建議。</p>
+    <p>群內點位是交易分享，不保證獲利，下單和倉位由你自己決定。加密貨幣波動大，可能虧掉本金。</p>
+    <p>時間以日本時間為準，台灣時間減 1 小時。TradingView 為合作連結。</p>
     <p class="sig">© MONEY IN TOKYO</p>
   </footer>
 </main>
