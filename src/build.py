@@ -19,7 +19,7 @@ full = '''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Money in Tokyo 社區：進出場點位分享、時事行情分析、1 對 1 解答、內部教學手冊、直播提醒。">
 <meta property="og:title" content="Money in Tokyo｜Josh">
-<meta property="og:description" content="直播打單，帶你一起飛。">
+<meta property="og:description" content="24 小時行情，陪你抓住機會。">
 <meta property="og:image" content="https://moneyintokyo-hub.github.io/avatar.png">
 <meta property="og:url" content="https://moneyintokyo-hub.github.io/">
 <meta name="theme-color" content="#090807">
